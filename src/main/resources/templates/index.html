@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UI Service</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .card { border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Spring Boot UI</h1>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Customer Service Health</h3>
+      <pre th:text="${customerHealth}">Loading...</pre>
+    </div>
+    <div class="card">
+      <h3>Order Service Health</h3>
+      <pre th:text="${orderHealth}">Loading...</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <form method="get" action="/hello">
+      <label>Say hello to: <input type="text" name="name" value="Shivam"/></label>
+      <button type="submit">Send</button>
+    </form>
+    <p><strong>Greeting:</strong> <span th:text="${greeting}"></span></p>
+  </div>
+</body>
+</html>

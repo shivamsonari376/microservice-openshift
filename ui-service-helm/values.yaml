@@ -1,0 +1,21 @@
+
+replicaCount: 1
+
+image:
+  repository: docker.io/ankitsonari376/ui-service     # e.g., docker.io/ankitsonari376/ui-service
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+podAnnotations: {}
+podLabels: {}
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+

@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui-service
+  labels:
+    app: ui-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ui-service
+  template:
+    metadata:
+      labels:
+        app: ui-service
+    spec:
+      containers:
+      - name: ui-service
+        image: IMAGE_PLACEHOLDER/ui-service:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8082
+        env:
+        - name: JAVA_OPTS
+          value: "-XX:MaxRAMPercentage=75.0"
+        - name: CUSTOMER_BASEURL
+          valueFrom:
+            configMapKeyRef:
+              name: ui-config
+              key: customer.baseUrl
+        - name: ORDER_BASEURL
+          valueFrom:
+            configMapKeyRef:
+              name: ui-config
+              key: order.baseUrl
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ui-service
+  labels:
+    app: ui-service
+spec:
+  selector:
+    app: ui-service
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8082
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ui-service
+spec:
+  to:
+    kind: Service
+    name: ui-service
+  port:
+    targetPort: 80
+  tls:
+    termination: edge
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ui-config
+  labels:
+    app: ui-service
+data:
+  customer.baseUrl: "http://customer-service:80"
+  order.baseUrl: "http://order-service:80"
