@@ -1,0 +1,21 @@
+
+replicaCount: 1
+
+image:
+  repository: docker.io/ankitsonari376/order-service   # e.g., docker.io/ankitsonari376/order-service
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8082
+  targetPort: 8082
+
+podAnnotations: {}
+podLabels: {}
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
